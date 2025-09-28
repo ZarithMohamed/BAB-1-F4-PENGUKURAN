@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slaid Interaktif: Bab 1 - Pengukuran</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .slide {
+            display: none;
+        }
+        .slide.active {
+            display: block;
+        }
+        /* Custom Brown and Pink Theme */
+        .bg-theme-brown { background-color: #F5EFE6; }
+        .bg-theme-pink { background-color: #E8A0BF; }
+        .text-theme-brown-dark { color: #5D4037; }
+        .text-theme-pink-dark { color: #C2185B; }
+        .btn-theme {
+            background-color: #E8A0BF;
+            color: #5D4037;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .btn-theme:hover {
+            background-color: #C2185B;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+        }
+        .btn-nav {
+            background-color: #AE8E76;
+            color: white;
+        }
+        .btn-nav:hover {
+            background-color: #5D4037;
+        }
+        .card {
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border-left: 8px solid #E8A0BF;
+        }
+        .interactive-box {
+            border: 2px dashed #AE8E76;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+        .interactive-box:hover {
+            background-color: #FDF7F1;
+            border-color: #E8A0BF;
+        }
+        .feedback {
+            display: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+        }
+        .feedback.correct {
+            display: inline-block;
+            background-color: #A5D6A7; /* Green */
+            color: #1B5E20;
+        }
+        .feedback.wrong {
+            display: inline-block;
+            background-color: #EF9A9A; /* Red */
+            color: #B71C1C;
+        }
+    </style>
+</head>
+<body class="bg-theme-brown text-theme-brown-dark">
+
+    <div id="presentation-container" class="w-full max-w-4xl mx-auto p-4">
+
+        <!-- Slide 1: Title -->
+        <div id="slide1" class="slide active text-center p-8">
+            <div class="card p-12 flex flex-col items-center justify-center h-[500px]">
+                <h1 class="text-5xl font-bold text-theme-pink-dark mb-4">Bab 1: Pengukuran</h1>
+                <h2 class="text-3xl text-theme-brown-dark mb-8">TEMA: ASAS FIZIK</h2>
+                <p class="text-lg mb-10">Slaid Persembahan Interaktif</p>
+                <button onclick="showSlide('slide2')" class="btn-theme font-bold py-3 px-8 rounded-full text-xl">Mula</button>
+            </div>
+        </div>
+
+        <!-- Slide 2: Main Menu -->
+        <div id="slide2" class="slide p-8">
+            <div class="card p-12 h-[500px]">
+                <h2 class="text-center text-3xl font-bold text-theme-pink-dark mb-10">Menu Utama</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <button onclick="showSlide('slide3')" class="btn-theme font-bold py-6 px-6 rounded-lg text-2xl h-32">1. Kuantiti Fizik</button>
+                    <button onclick="showSlide('slide8')" class="btn-theme font-bold py-6 px-6 rounded-lg text-2xl h-32">2. Penyiasatan Saintifik</button>
+                    <button onclick="startQuiz()" class="btn-theme font-bold py-6 px-6 rounded-lg text-2xl h-32">3. Jom Uji Minda!</button>
+                    <button onclick="showSlide('slide1')" class="btn-nav font-bold py-6 px-6 rounded-lg text-2xl h-32 col-span-1 md:col-span-2">Kembali ke Muka Depan</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 1: Kuantiti Fizik -->
+        <!-- Slide 3: Definisi -->
+        <div id="slide3" class="slide p-8">
+            <div class="card p-12 h-[500px] flex flex-col justify-between">
+                <div>
+                    <h3 class="text-3xl font-bold text-theme-pink-dark mb-6">1.1 Apa itu Kuantiti Fizik?</h3>
+                    <p class="text-xl mb-8">Kuantiti fizik ialah kuantiti yang boleh diukur. Ia mesti mempunyai **magnitud** (nilai) dan **unit**.</p>
+                    <div class="text-center bg-theme-brown p-6 rounded-lg text-2xl">
+                        <p>Panjang meja ialah 
+                            <span id="reveal-mag" class="interactive-box p-2 rounded" onclick="reveal('mag')">1.5</span> 
+                            <span id="reveal-unit" class="interactive-box p-2 rounded" onclick="reveal('unit')">meter</span>.
+                        </p>
+                        <div class="mt-4 text-xl">
+                            <p id="feedback-mag" class="hidden font-semibold text-theme-brown-dark">Magnitud</p>
+                            <p id="feedback-unit" class="hidden font-semibold text-theme-brown-dark">Unit</p>
+                        </div>
+                    </div>
+                     <p class="text-center mt-4 text-gray-500 italic">Klik pada "1.5" dan "meter" untuk melihat komponennya.</p>
+                </div>
+                <div class="flex justify-between mt-8">
+                    <button onclick="showSlide('slide2')" class="btn-nav font-bold py-2 px-6 rounded-lg">Menu</button>
+                    <button onclick="showSlide('slide4')" class="btn-theme font-bold py-2 px-6 rounded-lg">Seterusnya &rarr;</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Kuantiti Asas & Terbitan -->
+        <div id="slide4" class="slide p-8">
+            <div class="card p-12 h-[500px] flex flex-col justify-between">
+                <div>
+                    <h3 class="text-3xl font-bold text-theme-pink-dark mb-6">Kuantiti Asas vs Kuantiti Terbitan</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-lg">
+                        <div class="bg-theme-brown p-6 rounded-lg">
+                            <h4 class="font-bold text-xl mb-2">Kuantiti Asas</h4>
+                            <p>Kuantiti yang tidak boleh diterbitkan daripada kuantiti lain.</p>
+                            <ul class="list-disc list-inside mt-4">
+                                <li>Panjang (m)</li>
+                                <li>Jisim (kg)</li>
+                                <li>Masa (s)</li>
+                                <li>Suhu (K)</li>
+                                <li>Arus Elektrik (A)</li>
+                            </ul>
+                        </div>
+                        <div class="bg-theme-brown p-6 rounded-lg">
+                            <h4 class="font-bold text-xl mb-2">Kuantiti Terbitan</h4>
+                            <p>Gabungan kuantiti asas melalui darab atau bahagi.</p>
+                            <ul class="list-disc list-inside mt-4">
+                                <li>Luas (Panjang x Panjang)</li>
+                                <li>Laju (Jarak / Masa)</li>
+                                <li>Ketumpatan (Jisim / Isipadu)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-between mt-8">
+                    <button onclick="showSlide('slide3')" class="btn-nav font-bold py-2 px-6 rounded-lg">&larr; Kembali</button>
+                    <button onclick="showSlide('slide5')" class="btn-theme font-bold py-2 px-6 rounded-lg">Seterusnya &rarr;</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Interactive Sorting -->
+        <div id="slide5" class="slide p-8">
+            <div class="card p-12 h-[500px] flex flex-col justify-between">
+                <div>
+                    <h3 class="text-3xl font-bold text-theme-pink-dark mb-4">Aktiviti: Kelaskan Saya!</h3>
+                    <p class="text-center mb-4">Klik pada kuantiti di bawah untuk mengelaskannya ke dalam kumpulan yang betul.</p>
+                    <div id="source-items" class="flex flex-wrap justify-center gap-4 mb-6">
+                        <button id="item1" data-target="asas" onclick="sortItem(this)" class="btn-theme px-4 py-2 rounded-md">Jisim</button>
+                        <button id="item2" data-target="terbitan" onclick="sortItem(this)" class="btn-theme px-4 py-2 rounded-md">Daya</button>
+                        <button id="item3" data-target="terbitan" onclick="sortItem(this)" class="btn-theme px-4 py-2 rounded-md">Pecutan</button>
+                        <button id="item4" data-target="asas" onclick="sortItem(this)" class="btn-theme px-4 py-2 rounded-md">Masa</button>
+                        <button id="item5" data-target="terbitan" onclick="sortItem(this)" class="btn-theme px-4 py-2 rounded-md">Luas</button>
+                        <button id="item6" data-target="asas" onclick="sortItem(this)" class="btn-theme px-4 py-2 rounded-md">Suhu</button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="border-4 border-dashed border-pink-200 rounded-lg p-4 min-h-[120px]">
+                            <h4 class="font-bold text-center text-xl">Kuantiti Asas</h4>
+                            <div id="asas-box" class="flex flex-wrap gap-2 mt-2 justify-center"></div>
+                        </div>
+                        <div class="border-4 border-dashed border-pink-200 rounded-lg p-4 min-h-[120px]">
+                            <h4 class="font-bold text-center text-xl">Kuantiti Terbitan</h4>
+                            <div id="terbitan-box" class="flex flex-wrap gap-2 mt-2 justify-center"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-between mt-8">
+                    <button onclick="showSlide('slide4')" class="btn-nav font-bold py-2 px-6 rounded-lg">&larr; Kembali</button>
+                    <button onclick="showSlide('slide6')" class="btn-theme font-bold py-2 px-6 rounded-lg">Seterusnya &rarr;</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Skalar & Vektor -->
+        <div id="slide6" class="slide p-8">
+            <div class="card p-12 h-[500px] flex flex-col justify-between">
+                <div>
+                    <h3 class="text-3xl font-bold text-theme-pink-dark mb-6">Kuantiti Skalar vs Kuantiti Vektor</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-lg">
+                        <div class="bg-theme-brown p-6 rounded-lg">
+                            <h4 class="font-bold text-xl mb-2">Kuantiti Skalar</h4>
+                            <p>Hanya mempunyai **magnitud**.</p>
+                            <p class="mt-4 italic">"Kereta itu bergerak dengan laju <strong>80 km/j</strong>."</p>
+                            <ul class="list-disc list-inside mt-4">
+                                <li>Jarak, Laju, Jisim, Tenaga</li>
+                            </ul>
+                        </div>
+                        <div class="bg-theme-brown p-6 rounded-lg">
+                            <h4 class="font-bold text-xl mb-2">Kuantiti Vektor</h4>
+                            <p>Mempunyai **magnitud** dan **arah**.</p>
+                            <p class="mt-4 italic">"Angin bertiup dengan halaju <strong>20 km/j ke arah timur</strong>."</p>
+                            <ul class="list-disc list-inside mt-4">
+                                <li>Sesaran, Halaju, Daya, Berat</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-between mt-8">
+                    <button onclick="showSlide('slide5')" class="btn-nav font-bold py-2 px-6 rounded-lg">&larr; Kembali</button>
+                    <button onclick="showSlide('slide7')" class="btn-theme font-bold py-2 px-6 rounded-lg">Seterusnya &rarr;</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 7: Interactive Scenario -->
+        <div id="slide7" class="slide p-8">
+            <div class="card p-12 h-[500px] flex flex-col justify-between">
+                <div>
+                    <h3 class="text-3xl font-bold text-theme-pink-dark mb-4">Analisis Situasi</h3>
+                     <p class="text-center mb-6">Klik pada kuantiti bergaris untuk mengenal pastinya.</p>
+                    <div class="bg-theme-brown p-6 rounded-lg text-xl leading-loose">
+                        <p>Ali menggunakan <span class="underline interactive-box rounded px-1" onclick="showInfo('info1')">daya 5 N</span> untuk menolak sebuah kotak sejauh <span class="underline interactive-box rounded px-1" onclick="showInfo('info2')">2 m ke kanan</span> dalam masa <span class="underline interactive-box rounded px-1" onclick="showInfo('info3')">3 s</span>. Kotak itu mempunyai <span class="underline interactive-box rounded px-1" onclick="showInfo('info4')">jisim 1 kg</span>.</p>
+                    </div>
+                    <div class="mt-4 text-center text-lg space-y-2">
+                        <p id="info1" class="hidden font-semibold text-theme-pink-dark">Daya 5 N &rarr; Vektor (ada magnitud & arah tolakan)</p>
+                        <p id="info2" class="hidden font-semibold text-theme-pink-dark">2 m ke kanan &rarr; Vektor (Sesaran, ada magnitud & arah)</p>
+                        <p id="info3" class="hidden font-semibold text-theme-brown-dark">3 s &rarr; Skalar (Masa, hanya magnitud)</p>
+                        <p id="info4" class="hidden font-semibold text-theme-brown-dark">1 kg &rarr; Skalar (Jisim, hanya magnitud)</p>
+                    </div>
+                </div>
+                <div class="flex justify-between mt-8">
+                    <button onclick="showSlide('slide6')" class="btn-nav font-bold py-2 px-6 rounded-lg">&larr; Kembali</button>
+                    <button onclick="showSlide('slide2')" class="btn-theme font-bold py-2 px-6 rounded-lg">Menu Utama</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: Penyiasatan Saintifik -->
+        <!-- Slide 8: Interpreting Graphs -->
+        <div id="slide8" class="slide p-8">
+            <div class="card p-12 h-[500px] flex flex-col justify-between">
+                <div>
+                    <h3 class="text-3xl font-bold text-theme-pink-dark mb-6">2.1 Mentafsir Hubungan Graf</h3>
+                    <p class="mb-6 text-lg">Bentuk graf menunjukkan hubungan antara dua kuantiti fizik. Klik pada setiap graf untuk melihat hubungannya.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-center">
+                        <div class="interactive-box p-4 rounded-lg" onclick="showGraphInfo('graph1')">
+                            <img src="https://placehold.co/300x200/F5EFE6/5D4037?text=Graf+A" alt="Graf Berkadar Terus" class="mx-auto rounded">
+                            <p id="graph1-info" class="font-bold mt-2 text-lg opacity-0 transition-opacity">y berkadar terus dengan x</p>
+                        </div>
+                        <div class="interactive-box p-4 rounded-lg" onclick="showGraphInfo('graph2')">
+                            <img src="https://placehold.co/300x200/F5EFE6/5D4037?text=Graf+B" alt="Graf Berkadar Songsang" class="mx-auto rounded">
+                            <p id="graph2-info" class="font-bold mt-2 text-lg opacity-0 transition-opacity">y berkadar songsang dengan x</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-between mt-8">
+                    <button onclick="showSlide('slide2')" class="btn-nav font-bold py-2 px-6 rounded-lg">Menu</button>
+                    <button onclick="showSlide('slide9')" class="btn-theme font-bold py-2 px-6 rounded-lg">Seterusnya &rarr;</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Analyzing Graphs -->
+        <div id="slide9" class="slide p-8">
+            <div class="card p-12 h-[500px] flex flex-col justify-between">
+                <div>
+                    <h3 class="text-3xl font-bold text-theme-pink-dark mb-6">Menganalisis Graf</h3>
+                    <p class="mb-6 text-lg">Kita boleh dapatkan maklumat penting daripada graf seperti kecerunan dan luas di bawah graf.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-lg">
+                        <div class="bg-theme-brown p-6 rounded-lg">
+                            <h4 class="font-bold text-xl mb-2">Kecerunan Graf (Gradient)</h4>
+                            <p>Mewakili kadar perubahan kuantiti.</p>
+                            <p class="mt-4 font-mono bg-white p-2 rounded">m = (y₂ - y₁) / (x₂ - x₁)</p>
+                        </div>
+                        <div class="bg-theme-brown p-6 rounded-lg">
+                            <h4 class="font-bold text-xl mb-2">Luas di Bawah Graf</h4>
+                            <p>Mewakili hasil darab kuantiti pada paksi-y dan paksi-x.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-between mt-8">
+                    <button onclick="showSlide('slide8')" class="btn-nav font-bold py-2 px-6 rounded-lg">&larr; Kembali</button>
+                    <button onclick="showSlide('slide2')" class="btn-theme font-bold py-2 px-6 rounded-lg">Menu Utama</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: Quiz -->
+        <div id="slide-quiz" class="slide p-8">
+            <div class="card p-12 min-h-[500px] flex flex-col">
+                <h3 class="text-3xl font-bold text-theme-pink-dark mb-4 text-center">Jom Uji Minda!</h3>
+                <div id="quiz-container" class="flex-grow">
+                    <!-- Quiz content is injected here by JS -->
+                </div>
+                <div class="flex justify-between items-center mt-8">
+                    <button onclick="showSlide('slide2')" class="btn-nav font-bold py-2 px-6 rounded-lg">Menu</button>
+                    <div id="quiz-feedback" class="text-xl font-bold"></div>
+                    <button id="next-question-btn" onclick="nextQuestion()" class="btn-theme font-bold py-2 px-6 rounded-lg hidden">Seterusnya</button>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <script>
+        let currentSlide = 'slide1';
+        
+        function showSlide(slideId) {
+            document.getElementById(currentSlide).classList.remove('active');
+            document.getElementById(slideId).classList.add('active');
+            currentSlide = slideId;
+        }
+
+        function reveal(id) {
+            const feedback = document.getElementById(`feedback-${id}`);
+            feedback.classList.toggle('hidden');
+        }
+
+        function sortItem(element) {
+            const targetBoxId = element.getAttribute('data-target') + '-box';
+            const targetBox = document.getElementById(targetBoxId);
+            element.classList.remove('btn-theme');
+            element.classList.add('bg-theme-brown', 'text-theme-brown-dark', 'cursor-not-allowed');
+            element.disabled = true;
+            targetBox.appendChild(element);
+        }
+
+        function showInfo(id) {
+            const infoEl = document.getElementById(id);
+            infoEl.classList.toggle('hidden');
+        }
+
+        function showGraphInfo(id) {
+             const infoEl = document.getElementById(`${id}-info`);
+             infoEl.style.opacity = '1';
+        }
+
+        // --- Quiz Logic ---
+        const quizData = [
+            {
+                question: "Antara berikut, yang manakah merupakan kuantiti terbitan?",
+                options: ["Suhu", "Jisim", "Pecutan", "Masa"],
+                answer: "Pecutan"
+            },
+            {
+                question: "'Sebuah lori bergerak dengan halaju 90 km/j ke utara.' Pernyataan ini merujuk kepada kuantiti ________.",
+                options: ["Skalar", "Vektor", "Asas", "Metrik"],
+                answer: "Vektor"
+            },
+            {
+                question: "Apakah unit S.I. bagi luas?",
+                options: ["m", "m²", "m³", "kg/m³"],
+                answer: "m²"
+            },
+            {
+                question: "Manakah antara berikut adalah contoh kuantiti skalar?",
+                options: ["Daya", "Berat", "Sesaran", "Tenaga"],
+                answer: "Tenaga"
+            },
+            {
+                question: "Kecerunan graf sesaran-masa mewakili kuantiti fizik apakah?",
+                options: ["Pecutan", "Jarak", "Halaju", "Daya"],
+                answer: "Halaju"
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            showSlide('slide-quiz');
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            const quizContainer = document.getElementById('quiz-container');
+            const feedbackEl = document.getElementById('quiz-feedback');
+            const nextBtn = document.getElementById('next-question-btn');
+            
+            feedbackEl.innerHTML = '';
+            nextBtn.classList.add('hidden');
+            
+            if (currentQuestionIndex < quizData.length) {
+                const q = quizData[currentQuestionIndex];
+                let optionsHtml = q.options.map(option => 
+                    `<button class="w-full text-left p-4 my-2 rounded-lg bg-theme-brown hover:bg-theme-pink transition-colors" onclick="checkAnswer('${option}')">${option}</button>`
+                ).join('');
+
+                quizContainer.innerHTML = `
+                    <p class="text-xl mb-6 font-semibold">Soalan ${currentQuestionIndex + 1}/${quizData.length}:</p>
+                    <p class="text-2xl mb-8">${q.question}</p>
+                    <div id="options-container">${optionsHtml}</div>
+                `;
+            } else {
+                quizContainer.innerHTML = `
+                    <div class="text-center py-10">
+                        <h4 class="text-4xl font-bold text-theme-pink-dark">Tahniah!</h4>
+                        <p class="text-2xl mt-4">Anda telah tamat kuiz.</p>
+                        <p class="text-5xl mt-8 font-bold">${score} / ${quizData.length}</p>
+                        <button class="btn-theme font-bold py-3 px-8 rounded-full text-xl mt-10" onclick="startQuiz()">Cuba Lagi</button>
+                    </div>
+                `;
+            }
+        }
+
+        function checkAnswer(selectedOption) {
+            const q = quizData[currentQuestionIndex];
+            const feedbackEl = document.getElementById('quiz-feedback');
+            const nextBtn = document.getElementById('next-question-btn');
+            const optionsContainer = document.getElementById('options-container');
+            
+            // Disable all buttons after an answer is chosen
+            Array.from(optionsContainer.children).forEach(button => {
+                button.disabled = true;
+                if (button.innerText === q.answer) {
+                    button.classList.add('!bg-green-300', 'border-2', 'border-green-600');
+                }
+            });
+
+            if (selectedOption === q.answer) {
+                score++;
+                feedbackEl.innerHTML = '<span class="text-green-600">Betul!</span>';
+            } else {
+                feedbackEl.innerHTML = '<span class="text-red-600">Salah!</span>';
+                Array.from(optionsContainer.children).forEach(button => {
+                    if (button.innerText === selectedOption) {
+                        button.classList.add('!bg-red-300');
+                    }
+                });
+            }
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            displayQuestion();
+        }
+    </script>
+
+</body>
+</html>
